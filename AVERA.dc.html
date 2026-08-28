@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+input::placeholder{color:rgba(255,255,255,0.45)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+[data-reveal="pre"]{opacity:0;transform:translateY(28px)}
+[data-reveal="pre"],[data-reveal="in"]{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+[data-reveal="in"]{opacity:1;transform:none}
+[data-bar="pre"]{width:0 !important}
+[data-bar="pre"],[data-bar="in"]{transition:width 1.4s cubic-bezier(.16,1,.3,1) .15s}
+[data-bar="in"]{width:var(--w) !important}
+@media (prefers-reduced-motion:reduce){[data-reveal="pre"]{opacity:1;transform:none}[data-bar="pre"]{width:var(--w) !important}}
+::-webkit-scrollbar{height:6px}
+</style>
+</helmet>
+
+<div style="background:#F5F3EE;color:#171717;font-family:'Manrope',sans-serif;position:relative;overflow-x:hidden">
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:200;background:{{ headerBg }};backdrop-filter:{{ headerBlur }};border-bottom:{{ headerBorder }};transition:background .4s ease,border-color .4s ease">
+  <div style="max-width:1400px;margin:0 auto;padding:20px clamp(24px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#hero" style="display:flex;flex-direction:column;line-height:1">
+      <span style="font-family:'Newsreader',serif;font-size:22px;font-weight:600;letter-spacing:0.02em;color:{{ headerText }}">AVERA</span>
+      <span style="font-size:9px;letter-spacing:0.22em;color:{{ headerSubText }};margin-top:2px">ENGLISH ACADEMY</span>
+    </a>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMobileMenu }}" style="background:none;border:none;cursor:pointer;padding:6px;display:flex;flex-direction:column;gap:5px" aria-label="Menu">
+        <span style="width:22px;height:1.5px;background:{{ headerText }}"></span>
+        <span style="width:22px;height:1.5px;background:{{ headerText }}"></span>
+      </button>
+    </sc-if>
+    <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;gap:36px;font-size:13px;letter-spacing:0.03em;font-weight:500;color:{{ headerText }}">
+        <a href="#courses" style="opacity:0.85">Courses</a>
+        <a href="#method" style="opacity:0.85">Method</a>
+        <a href="#teachers" style="opacity:0.85">Teachers</a>
+        <a href="#results" style="opacity:0.85">Results</a>
+        <a href="#journal" style="opacity:0.85">Journal</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:28px">
+        <a href="#" style="font-size:13px;font-weight:500;opacity:0.8;color:{{ headerText }}">Log in</a>
+        <a href="#free-lesson" style="background:#3157D5;color:#fff;padding:13px 24px;font-size:12px;letter-spacing:0.06em;font-weight:700;border-radius:2px;white-space:nowrap">BOOK A FREE LESSON</a>
+      </div>
+    </sc-if>
+  </div>
+  <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;top:64px;background:#172554;z-index:199;display:flex;flex-direction:column;padding:32px clamp(24px,5vw,48px);gap:28px">
+      <a href="#courses" onClick="{{ toggleMobileMenu }}" style="font-family:'Newsreader',serif;font-size:32px;color:#fff">Courses</a>
+      <a href="#method" onClick="{{ toggleMobileMenu }}" style="font-family:'Newsreader',serif;font-size:32px;color:#fff">Method</a>
+      <a href="#teachers" onClick="{{ toggleMobileMenu }}" style="font-family:'Newsreader',serif;font-size:32px;color:#fff">Teachers</a>
+      <a href="#results" onClick="{{ toggleMobileMenu }}" style="font-family:'Newsreader',serif;font-size:32px;color:#fff">Results</a>
+      <a href="#journal" onClick="{{ toggleMobileMenu }}" style="font-family:'Newsreader',serif;font-size:32px;color:#fff">Journal</a>
+      <a href="#free-lesson" onClick="{{ toggleMobileMenu }}" style="margin-top:16px;background:#3157D5;color:#fff;padding:16px 24px;text-align:center;font-size:13px;letter-spacing:0.06em;font-weight:700;border-radius:2px">BOOK A FREE LESSON</a>
+    </div>
+  </sc-if>
+</header>
+
+<!-- HERO — Deep Blue -->
+<section id="hero" style="background:linear-gradient(155deg,#172554 0%,#1d2f6b 55%,#3157D5 130%);color:#fff;padding:clamp(120px,16vw,180px) clamp(24px,5vw,48px) 90px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(49,87,213,0.55),transparent 70%)"></div>
+  <div style="max-width:1400px;margin:0 auto;position:relative">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,6vw,80px);align-items:center">
+      <div style="animation:fadeUp .9s ease both">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+          <span style="width:44px;height:1px;background:#9DB4FF"></span>
+          <span style="font-size:11px;letter-spacing:0.22em;color:#9DB4FF;font-weight:700">ONLINE ENGLISH ACADEMY / 2026</span>
+        </div>
+        <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(46px,7.6vw,92px);line-height:1.01;letter-spacing:-0.025em;margin:0 0 30px">Speak English.<br/><span style="font-style:italic;color:#9DB4FF">Open</span> your world.</h1>
+        <p style="font-size:clamp(15px,1.2vw,18px);line-height:1.65;color:rgba(255,255,255,0.72);max-width:440px;margin:0 0 36px">Персональное обучение английскому для жизни, карьеры и международного общения.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="#free-lesson" style="background:#3157D5;color:#fff;padding:17px 32px;font-size:13px;letter-spacing:0.05em;font-weight:700;border-radius:2px">BOOK A FREE LESSON</a>
+          <a href="#courses" style="border:1px solid rgba(255,255,255,0.35);color:#fff;padding:17px 32px;font-size:13px;letter-spacing:0.05em;font-weight:700;border-radius:2px">EXPLORE COURSES</a>
+        </div>
+      </div>
+      <div style="position:relative;animation:fadeUp 1.1s ease both">
+        <div style="aspect-ratio:4/5;width:100%;background:linear-gradient(165deg,#28376e 0%,#233369 45%,#3157D5 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,rgba(157,180,255,0.25),transparent 55%)"></div>
+          <span style="position:relative;font-family:monospace;font-size:11px;letter-spacing:0.1em;color:rgba(255,255,255,0.6);line-height:1.8">EDITORIAL PORTRAIT<br/>TEACHER · STUDIO LIGHT</span>
+          <span style="position:absolute;top:18px;left:18px;width:20px;height:20px;border-top:1px solid rgba(255,255,255,0.5);border-left:1px solid rgba(255,255,255,0.5)"></span>
+          <span style="position:absolute;top:18px;right:18px;width:20px;height:20px;border-top:1px solid rgba(255,255,255,0.5);border-right:1px solid rgba(255,255,255,0.5)"></span>
+          <span style="position:absolute;bottom:18px;left:18px;width:20px;height:20px;border-bottom:1px solid rgba(255,255,255,0.5);border-left:1px solid rgba(255,255,255,0.5)"></span>
+          <span style="position:absolute;bottom:18px;right:18px;width:20px;height:20px;border-bottom:1px solid rgba(255,255,255,0.5);border-right:1px solid rgba(255,255,255,0.5)"></span>
+        </div>
+        <div style="position:absolute;bottom:24px;left:24px;right:24px;background:#FFFFFF;color:#171717;padding:22px 24px;box-shadow:0 24px 48px rgba(0,0,0,0.35);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:11px;letter-spacing:0.1em;color:rgba(23,23,23,0.5);margin-bottom:6px">YOUR LEVEL</div>
+            <div style="font-family:'Newsreader',serif;font-size:22px">B1 → B2</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;letter-spacing:0.1em;color:rgba(23,23,23,0.5);margin-bottom:6px">PLAN</div>
+            <div style="font-size:13px;font-weight:600">Personal learning plan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;margin-top:clamp(56px,8vw,96px);border-top:1px solid rgba(255,255,255,0.18)">
+      <sc-for list="{{ stats }}" as="stat" hint-placeholder-count="4">
+        <div style="flex:1;min-width:150px;padding:28px 24px 0;border-right:1px solid rgba(255,255,255,0.18)">
+          <div style="font-family:'Newsreader',serif;font-size:clamp(26px,3vw,34px);color:#fff">{{ stat.value }}</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px">{{ stat.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STATEMENT — Ivory -->
+<section style="background:#F5F3EE;padding:clamp(80px,12vw,140px) clamp(24px,5vw,48px);text-align:center">
+  <div style="max-width:920px;margin:0 auto" data-reveal="">
+    <span style="display:inline-block;width:1px;height:64px;background:rgba(23,23,23,0.2);margin-bottom:40px"></span>
+    <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(34px,5.6vw,66px);line-height:1.08;margin:0 0 36px;letter-spacing:-0.025em">English isn't a subject.<br/><span style="font-style:italic;color:#3157D5">It's a new level of freedom.</span></h2>
+    <p style="font-size:clamp(15px,1.3vw,19px);line-height:1.7;color:rgba(23,23,23,0.62);max-width:640px;margin:0 auto">Мы создаём обучение, которое помогает не просто знать английский, а использовать его уверенно — в разговоре, работе, путешествиях и повседневной жизни.</p>
+  </div>
+</section>
+
+<!-- COURSES — White with Cobalt accents -->
+<section id="courses" style="background:#FFFFFF;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <span style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:#3157D5">02</span>
+      <span style="width:36px;height:1px;background:#3157D5"></span>
+      <span style="font-size:12px;letter-spacing:0.18em;color:#3157D5;font-weight:700">LEARNING, DESIGNED AROUND YOU</span>
+    </div>
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,4.5vw,52px);margin:0 0 56px;letter-spacing:-0.01em">Choose your direction.</h2>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:rgba(23,23,23,0.1);border:1px solid rgba(23,23,23,0.1)">
+      <sc-for list="{{ courses }}" as="course" hint-placeholder-count="4">
+        <div style="background:{{ course.bg }};color:{{ course.fg }};padding:40px 32px;display:flex;flex-direction:column;min-height:320px;transition:transform .35s ease,box-shadow .35s ease" style-hover="transform:translateY(-6px);box-shadow:0 28px 48px rgba(23,23,23,0.14)">
+          <div style="font-family:'Newsreader',serif;font-size:24px;margin-bottom:16px">{{ course.name }}</div>
+          <p style="font-size:14px;line-height:1.6;opacity:0.75;margin:0 0 24px;flex:1">{{ course.desc }}</p>
+          <div style="font-size:12px;letter-spacing:0.08em;opacity:0.6;margin-bottom:8px">{{ course.levels }}</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:24px">{{ course.price }}</div>
+          <a href="#" style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:{{ course.accent }};display:inline-flex;align-items:center;gap:6px;transition:gap .25s ease" style-hover="gap:11px">VIEW COURSE <span>→</span></a>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- LEVEL SELECTOR — Cobalt -->
+<section style="background:#3157D5;color:#fff;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1000px;margin:0 auto;text-align:center">
+    <div style="font-size:11px;letter-spacing:0.22em;font-weight:700;color:rgba(255,255,255,0.7);margin-bottom:20px">03 / LEVEL SELECTOR</div>
+    <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(30px,4.4vw,50px);margin:0 0 44px;letter-spacing:-0.02em">Where are you <span style="font-style:italic">now?</span></h2>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px">
+      <sc-for list="{{ levels }}" as="lvl" hint-placeholder-count="5">
+        <button onClick="{{ selectLevel }}" data-level="{{ lvl.code }}" style="background:{{ lvl.selected }};border:1px solid rgba(255,255,255,0.4);color:#fff;padding:18px 22px;border-radius:2px;cursor:pointer;min-width:110px;font-family:'Manrope',sans-serif">
+          <div style="font-family:'Newsreader',serif;font-size:22px;margin-bottom:4px">{{ lvl.code }}</div>
+          <div style="font-size:11px;opacity:0.75">{{ lvl.label }}</div>
+        </button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ selectedLevel }}" hint-placeholder-val="{{ false }}">
+      <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);padding:36px;text-align:left;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px">
+        <div>
+          <div style="font-size:11px;letter-spacing:0.1em;opacity:0.65;margin-bottom:8px">RECOMMENDED PATH</div>
+          <div style="font-family:'Newsreader',serif;font-size:26px">{{ recommendedPath }}</div>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:0.1em;opacity:0.65;margin-bottom:8px">DURATION</div>
+          <div style="font-size:16px;font-weight:600">12 weeks</div>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:0.1em;opacity:0.65;margin-bottom:8px">FORMAT</div>
+          <div style="font-size:16px;font-weight:600">Personal lessons</div>
+        </div>
+        <div style="display:flex;align-items:center">
+          <a href="#pricing" style="background:#fff;color:#3157D5;padding:14px 26px;font-size:12px;font-weight:700;letter-spacing:0.05em;border-radius:2px">SEE MY PLAN</a>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<!-- METHOD — Ivory -->
+<section id="method" style="background:#F5F3EE;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <span style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:#3157D5">03</span>
+      <span style="width:36px;height:1px;background:#3157D5"></span>
+      <span style="font-size:12px;letter-spacing:0.18em;color:#3157D5;font-weight:700">THE METHOD</span>
+    </div>
+    <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(32px,4.8vw,56px);margin:0 0 56px;letter-spacing:-0.025em">A different way <span style="font-style:italic">to learn</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,64px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:44px">
+        <sc-for list="{{ methodSteps }}" as="step" hint-placeholder-count="3">
+          <div style="border-top:1px solid rgba(23,23,23,0.15);padding-top:24px">
+            <div style="font-size:12px;letter-spacing:0.1em;color:#3157D5;font-weight:700;margin-bottom:10px">{{ step.num }}</div>
+            <div style="font-family:'Newsreader',serif;font-size:26px;margin-bottom:8px">{{ step.title }}</div>
+            <div style="font-size:14px;color:rgba(23,23,23,0.6)">{{ step.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="aspect-ratio:4/5;background:linear-gradient(160deg,#DCD8CB 0%,#D0CCBD 100%);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(49,87,213,0.08),transparent 55%)"></div>
+        <span style="position:relative;font-family:monospace;font-size:11px;letter-spacing:0.08em;color:rgba(23,23,23,0.45);line-height:1.8">TEACHER PHOTO<br/>IN CLASS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS — Graphite -->
+<section id="teachers" style="background:#171717;color:#fff;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <span style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:#9DB4FF">04</span>
+      <span style="width:36px;height:1px;background:#9DB4FF"></span>
+      <span style="font-size:12px;letter-spacing:0.18em;color:#9DB4FF;font-weight:700">OUR TEACHERS</span>
+    </div>
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.5vw,50px);margin:0 0 56px">People behind your progress</h2>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px">
+      <sc-for list="{{ teachers }}" as="t" hint-placeholder-count="4">
+        <div style="background:#222222;border:1px solid rgba(255,255,255,0.08);transition:transform .35s ease,box-shadow .35s ease" style-hover="transform:translateY(-6px);box-shadow:0 28px 48px rgba(0,0,0,0.45)">
+          <div style="aspect-ratio:3/4;background:repeating-linear-gradient(135deg,{{ t.pattern1 }},{{ t.pattern1 }} 10px,{{ t.pattern2 }} 10px,{{ t.pattern2 }} 20px);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px">
+            <span style="font-family:monospace;font-size:10px;color:rgba(255,255,255,0.5)">TEACHER PHOTO</span>
+          </div>
+          <div style="padding:22px 20px;border-top:1px solid rgba(255,255,255,0.08)">
+            <div style="font-family:'Newsreader',serif;font-size:20px;margin-bottom:4px">{{ t.name }}</div>
+            <div style="font-size:13px;color:#9DB4FF;margin-bottom:10px">{{ t.role }}</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.55);margin-bottom:16px">{{ t.creds }}</div>
+            <a href="#" style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#fff;border-bottom:1px solid rgba(255,255,255,0.4)">VIEW PROFILE</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS — Deep Blue -->
+<section id="results" style="background:#172554;color:#fff;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <span style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:#9DB4FF">05</span>
+      <span style="width:36px;height:1px;background:#9DB4FF"></span>
+      <span style="font-size:12px;letter-spacing:0.18em;color:#9DB4FF;font-weight:700">RESULTS</span>
+    </div>
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.5vw,50px);margin:0 0 56px">Progress you can see.</h2>
+    <div data-reveal="" style="display:flex;flex-direction:column">
+      <sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
+        <div style="border-top:1px solid rgba(255,255,255,0.18);padding:36px 0;display:grid;grid-template-columns:minmax(160px,0.8fr) minmax(200px,2fr) minmax(120px,0.6fr);gap:32px;align-items:center;transition:opacity .3s ease" style-hover="opacity:0.85">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font-family:'Newsreader',serif;font-size:clamp(34px,4.5vw,52px);line-height:1">{{ r.from }}</span>
+            <span style="color:#9DB4FF;font-size:18px">→</span>
+            <span style="font-family:'Newsreader',serif;font-style:italic;font-size:clamp(34px,4.5vw,52px);line-height:1;color:#9DB4FF">{{ r.to }}</span>
+          </div>
+          <div style="height:2px;background:rgba(255,255,255,0.15);position:relative">
+            <div data-bar="" style="position:absolute;left:0;top:0;height:100%;--w:{{ r.barW }};width:{{ r.barW }};background:#9DB4FF"></div>
+          </div>
+          <div style="font-family:'Newsreader',serif;font-size:20px;text-align:right">{{ r.duration }}</div>
+        </div>
+      </sc-for>
+      <div style="border-top:1px solid rgba(255,255,255,0.18)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT STORY — White -->
+<section style="background:#FFFFFF;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+    <div style="aspect-ratio:4/5;background:linear-gradient(160deg,#E7E4DA 0%,#DCD8CB 60%,#CFCABB 100%);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 15%,rgba(49,87,213,0.1),transparent 55%)"></div>
+      <span style="position:relative;font-family:monospace;font-size:11px;letter-spacing:0.08em;color:rgba(23,23,23,0.5);line-height:1.8">STUDENT PHOTO<br/>ANNA, 29</span>
+      <span style="position:absolute;top:16px;left:16px;width:18px;height:18px;border-top:1px solid rgba(23,23,23,0.3);border-left:1px solid rgba(23,23,23,0.3)"></span>
+      <span style="position:absolute;bottom:16px;right:16px;width:18px;height:18px;border-bottom:1px solid rgba(23,23,23,0.3);border-right:1px solid rgba(23,23,23,0.3)"></span>
+    </div>
+    <div>
+      <div style="color:#3157D5;font-size:18px;letter-spacing:0.1em;margin-bottom:16px">★★★★★</div>
+      <h3 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.4vw,38px);margin:0 0 20px">"I stopped translating in my head."</h3>
+      <p style="font-size:15px;line-height:1.7;color:rgba(23,23,23,0.65);max-width:520px;margin:0 0 24px">Через несколько месяцев я впервые почувствовала, что действительно могу поддерживать разговор на английском без постоянного перевода.</p>
+      <div style="display:flex;gap:24px;font-size:13px;color:rgba(23,23,23,0.6);margin-bottom:24px">
+        <span><strong style="color:#171717">Anna, 29</strong></span>
+        <span>B1 → B2</span>
+        <span>5 months</span>
+      </div>
+      <a href="#" style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:#3157D5">READ STORY →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD — Ivory -->
+<section style="background:#F5F3EE;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+    <div>
+      <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(32px,4.8vw,56px);margin:0 0 26px;line-height:1.04;letter-spacing:-0.025em">Your progress.<br/><span style="font-style:italic;color:#3157D5">Your pace.</span></h2>
+      <a href="#" style="background:#3157D5;color:#fff;padding:16px 30px;font-size:13px;font-weight:700;letter-spacing:0.05em;border-radius:2px;display:inline-block">OPEN DASHBOARD</a>
+    </div>
+    <div data-reveal="" style="background:#171717;color:#fff;padding:36px;border-radius:4px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px">
+        <div><div style="font-size:11px;opacity:0.55;margin-bottom:6px">CURRENT LEVEL</div><div style="font-family:'Newsreader',serif;font-size:24px">B1</div></div>
+        <div><div style="font-size:11px;opacity:0.55;margin-bottom:6px">TARGET</div><div style="font-family:'Newsreader',serif;font-size:24px;color:#9DB4FF">B2</div></div>
+        <div><div style="font-size:11px;opacity:0.55;margin-bottom:6px">PROGRESS</div><div style="font-family:'Newsreader',serif;font-size:24px">78%</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:28px">
+        <sc-for list="{{ skills }}" as="s" hint-placeholder-count="4">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span>{{ s.name }}</span><span style="opacity:0.6">{{ s.value }}%</span></div>
+            <div style="height:5px;background:rgba(255,255,255,0.15);border-radius:3px;overflow:hidden"><div data-bar="" style="height:100%;--w:{{ s.valueW }};width:{{ s.valueW }};background:#3157D5;border-radius:3px"></div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.15);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div><div style="font-size:12px;opacity:0.55;margin-bottom:4px">NEXT LESSON</div><div style="font-size:14px;font-weight:600">Business Meeting</div></div>
+        <div style="font-size:13px;color:#9DB4FF">Today · 19:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM — White -->
+<section style="background:#FFFFFF;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <span style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:#3157D5">06</span>
+      <span style="width:36px;height:1px;background:#3157D5"></span>
+      <span style="font-size:12px;letter-spacing:0.18em;color:#3157D5;font-weight:700">EVERYTHING IN ONE PLACE</span>
+    </div>
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.5vw,50px);margin:0 0 56px">The platform</h2>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:rgba(23,23,23,0.1);border:1px solid rgba(23,23,23,0.1)">
+      <sc-for list="{{ platformItems }}" as="p" hint-placeholder-count="6">
+        <div style="background:{{ p.bg }};color:{{ p.fg }};padding:32px 28px;min-height:150px;transition:box-shadow .3s ease" style-hover="box-shadow:inset 0 0 0 1px rgba(49,87,213,0.3)">
+          <div style="font-family:'Newsreader',serif;font-size:19px;margin-bottom:10px">{{ p.name }}</div>
+          <div style="font-size:13px;opacity:0.65">{{ p.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING — Cobalt/Deep Blue mix -->
+<section id="pricing" style="background:#172554;color:#fff;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px">
+      <span style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:#9DB4FF">07</span>
+      <span style="width:36px;height:1px;background:#9DB4FF"></span>
+      <span style="font-size:12px;letter-spacing:0.18em;color:#9DB4FF;font-weight:700">PRICING</span>
+      <span style="width:36px;height:1px;background:#9DB4FF"></span>
+      <span style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:#9DB4FF">07</span>
+    </div>
+    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.5vw,50px);margin:0 0 56px;text-align:center">Find your format</h2>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+      <sc-for list="{{ plans }}" as="plan" hint-placeholder-count="3">
+        <div style="background:{{ plan.bg }};color:{{ plan.fg }};padding:40px 32px;position:relative;border:{{ plan.border }};transition:transform .35s ease,box-shadow .35s ease" style-hover="transform:translateY(-6px);box-shadow:0 28px 56px rgba(0,0,0,0.35)">
+          <sc-if value="{{ plan.popular }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:20px;right:24px;font-size:10px;letter-spacing:0.1em;color:#3157D5;font-weight:700">MOST POPULAR</div>
+          </sc-if>
+          <div style="font-family:'Newsreader',serif;font-size:22px;margin-bottom:8px">{{ plan.name }}</div>
+          <div style="font-size:13px;opacity:0.6;margin-bottom:24px">{{ plan.frequency }}</div>
+          <div style="font-family:'Newsreader',serif;font-size:34px;margin-bottom:20px">{{ plan.price }}</div>
+          <p style="font-size:13px;opacity:0.65;margin:0 0 28px">{{ plan.desc }}</p>
+          <a href="#free-lesson" style="display:block;text-align:center;background:{{ plan.btnBg }};color:{{ plan.btnFg }};padding:15px;font-size:12px;font-weight:700;letter-spacing:0.05em;border-radius:2px">CHOOSE PLAN</a>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- FREE LESSON CTA — Graphite -->
+<section id="free-lesson" style="background:#171717;color:#fff;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,64px);align-items:start">
+    <div>
+      <div style="font-size:11px;letter-spacing:0.22em;color:#9DB4FF;font-weight:700;margin-bottom:20px">FREE TRIAL LESSON</div>
+      <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(32px,4.8vw,52px);margin:0 0 22px;line-height:1.06;letter-spacing:-0.025em">Start with <span style="font-style:italic">one lesson.</span></h2>
+      <p style="font-size:15px;line-height:1.7;color:rgba(255,255,255,0.65);max-width:420px">Познакомьтесь с преподавателем, определите уровень и получите персональный план обучения.</p>
+    </div>
+    <form data-reveal="" style="display:flex;flex-direction:column;gap:16px" onSubmit="{{ handleSubmit }}">
+      <input type="text" placeholder="Name" style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:#fff;padding:12px 0;font-size:15px;font-family:'Manrope',sans-serif;outline:none"/>
+      <input type="email" placeholder="Email" style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:#fff;padding:12px 0;font-size:15px;font-family:'Manrope',sans-serif;outline:none"/>
+      <input type="tel" placeholder="Phone" style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:#fff;padding:12px 0;font-size:15px;font-family:'Manrope',sans-serif;outline:none"/>
+      <input type="text" placeholder="Preferred time" style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:#fff;padding:12px 0;font-size:15px;font-family:'Manrope',sans-serif;outline:none"/>
+      <button type="submit" style="margin-top:12px;background:#3157D5;color:#fff;border:none;padding:17px;font-size:13px;font-weight:700;letter-spacing:0.05em;border-radius:2px;cursor:pointer;font-family:'Manrope',sans-serif">BOOK MY FREE LESSON</button>
+    </form>
+  </div>
+</section>
+
+<!-- REVIEWS — Ivory carousel -->
+<section style="background:#F5F3EE;padding:clamp(70px,10vw,110px) 0">
+  <div style="max-width:1400px;margin:0 auto;padding:0 clamp(24px,5vw,48px)">
+    <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(32px,4.8vw,56px);margin:0 0 40px;letter-spacing:-0.025em">Words from <span style="font-style:italic">our students</span></h2>
+  </div>
+  <div style="display:flex;gap:20px;overflow-x:auto;padding:0 clamp(24px,5vw,48px) 12px;scroll-snap-type:x mandatory">
+    <sc-for list="{{ reviews }}" as="rv" hint-placeholder-count="5">
+      <div style="scroll-snap-align:start;flex:0 0 300px;background:#fff;padding:28px;border:1px solid rgba(23,23,23,0.08)">
+        <div style="color:#3157D5;font-size:14px;letter-spacing:0.1em;margin-bottom:16px">{{ rv.stars }}</div>
+        <p style="font-size:14px;line-height:1.6;color:rgba(23,23,23,0.72);margin:0 0 20px;min-height:90px">{{ rv.text }}</p>
+        <div style="font-size:13px;font-weight:600">{{ rv.name }}</div>
+        <div style="font-size:12px;color:rgba(23,23,23,0.5)">{{ rv.meta }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- JOURNAL — White -->
+<section id="journal" style="background:#FFFFFF;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:1400px;margin:0 auto">
+    <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(32px,4.8vw,56px);margin:0 0 20px;letter-spacing:-0.025em">AVERA <span style="font-style:italic">Journal</span></h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px">
+      <sc-for list="{{ journalCats }}" as="cat" hint-placeholder-count="5">
+        <span style="font-size:11px;letter-spacing:0.08em;color:#3157D5;border:1px solid #3157D5;padding:6px 14px;border-radius:2px">{{ cat }}</span>
+      </sc-for>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+      <sc-for list="{{ articles }}" as="art" hint-placeholder-count="4">
+        <div>
+          <div style="aspect-ratio:4/3;background:linear-gradient(160deg,#EFEDE6 0%,#E5E2D8 100%);margin-bottom:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;transition:opacity .3s ease" style-hover="opacity:0.85">
+            <span style="font-family:monospace;font-size:10px;color:rgba(23,23,23,0.4)">ARTICLE IMAGE</span>
+          </div>
+          <div style="font-size:11px;letter-spacing:0.08em;color:#3157D5;margin-bottom:8px">{{ art.cat }}</div>
+          <div style="font-family:'Newsreader',serif;font-size:19px;line-height:1.3">{{ art.title }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ — Ivory accordion -->
+<section style="background:#F5F3EE;padding:clamp(70px,10vw,110px) clamp(24px,5vw,48px)">
+  <div style="max-width:800px;margin:0 auto">
+    <div style="font-size:11px;letter-spacing:0.22em;color:#3157D5;font-weight:700;margin-bottom:18px">QUESTIONS</div>
+    <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(32px,4.6vw,50px);margin:0 0 44px;letter-spacing:-0.025em">Everything you <span style="font-style:italic">might ask</span></h2>
+    <sc-for list="{{ faqs }}" as="faq" hint-placeholder-count="8">
+      <div style="border-bottom:1px solid rgba(23,23,23,0.15)">
+        <button onClick="{{ toggleFaq }}" data-idx="{{ $index }}" style="width:100%;text-align:left;background:none;border:none;padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Manrope',sans-serif">
+          <span style="font-size:16px;font-weight:600;padding-right:20px">{{ faq.q }}</span>
+          <span style="font-size:20px;color:#3157D5;flex-shrink:0;transition:transform .3s ease;display:inline-block" style="transform: {{ faq.iconRotate }}">{{ faq.icon }}</span>
+        </button>
+        <sc-if value="{{ faq.open }}" hint-placeholder-val="{{ false }}">
+          <p style="font-size:14px;line-height:1.65;color:rgba(23,23,23,0.65);margin:0 0 24px;max-width:640px">{{ faq.a }}</p>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- FINAL CTA — Cobalt -->
+<section style="background:#3157D5;color:#fff;padding:clamp(80px,12vw,130px) clamp(24px,5vw,48px);text-align:center">
+  <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(36px,6vw,72px);margin:0 0 26px;line-height:1.04;letter-spacing:-0.025em">Your next chapter<br/><span style="font-style:italic">starts in English.</span></h2>
+  <p style="font-size:16px;color:rgba(255,255,255,0.75);margin:0 0 36px">Один урок может стать первым шагом к новому уровню.</p>
+  <a href="#free-lesson" style="background:#fff;color:#3157D5;padding:18px 36px;font-size:13px;font-weight:700;letter-spacing:0.05em;border-radius:2px;display:inline-block">BOOK A FREE LESSON →</a>
+</section>
+
+<!-- AUTHOR SIGNATURE -->
+<section style="background:#171717;padding:70px clamp(24px,5vw,48px) 40px">
+  <div data-reveal="" style="max-width:1400px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.12);padding-top:48px">
+    <div style="font-size:11px;letter-spacing:0.14em;color:rgba(255,255,255,0.45);margin-bottom:24px">DESIGNED & CREATED BY</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div style="background:linear-gradient(135deg,rgba(49,87,213,0.15),rgba(23,23,23,0.4));border:1px solid rgba(255,255,255,0.15);padding:28px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;transition:box-shadow .3s ease" style-hover="box-shadow:0 0 40px rgba(49,87,213,0.35)">
+        <div style="width:48px;height:48px;border:1px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:16px;color:#9DB4FF;flex-shrink:0">YM</div>
+        <div>
+          <div style="font-size:10px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);margin-bottom:6px">DESIGN / DEVELOPMENT</div>
+          <div style="font-family:'Newsreader',serif;font-size:24px;color:#fff">Юрий Митрофанов</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:2px">Digital Designer & Developer</div>
+        </div>
+        <a href="https://t.me/neizvestny21" target="_blank" style="margin-left:auto;font-size:13px;color:#9DB4FF;border-bottom:1px solid rgba(157,180,255,0.4);white-space:nowrap">@neizvestny21 →</a>
+      </div>
+      <a href="https://t.me/neizvestny21" target="_blank" style="border:1px solid rgba(255,255,255,0.3);color:#fff;padding:15px 26px;font-size:12px;font-weight:700;letter-spacing:0.05em;border-radius:2px;white-space:nowrap">CONTACT DESIGNER →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#171717;color:#fff;padding:0 clamp(24px,5vw,48px) 40px">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:40px 32px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.12)">
+      <div>
+        <div style="font-family:'Newsreader',serif;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-0.02em;margin-bottom:8px">AVERA</div>
+        <div style="font-size:10px;letter-spacing:0.24em;color:rgba(255,255,255,0.5)">ENGLISH ACADEMY</div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;color:rgba(255,255,255,0.45);margin-bottom:16px">LEARN</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(255,255,255,0.75)">
+          <a href="#courses">Courses</a><a href="#teachers">Teachers</a><a href="#method">Method</a><a href="#pricing">Pricing</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;color:rgba(255,255,255,0.45);margin-bottom:16px">DISCOVER</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(255,255,255,0.75)">
+          <a href="#results">Results</a><a href="#journal">Journal</a><a href="#">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;color:rgba(255,255,255,0.45);margin-bottom:16px">SUPPORT</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(255,255,255,0.75)">
+          <a href="#">Contacts</a><a href="#">Help</a><a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:24px">
+      <div style="font-size:12px;color:rgba(255,255,255,0.45)">© 2026 AVERA English Academy</div>
+      <div style="display:flex;gap:20px;font-size:12px;color:rgba(255,255,255,0.6)">
+        <a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a>
+      </div>
+      <div style="display:flex;gap:20px;font-size:13px;color:#9DB4FF">
+        <a href="#">Telegram</a><a href="#">Instagram</a><a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    scrolled: false,
+    mobileMenuOpen: false,
+    isMobile: typeof window !== 'undefined' ? window.innerWidth < 900 : false,
+    selectedLevel: null,
+    faqOpen: {}
+  };
+
+_reveal(el) {
+    const key = el.hasAttribute('data-bar') ? 'data-bar' : 'data-reveal';
+    if (el.getAttribute(key) !== 'in') el.setAttribute(key, 'in');
+  }
+
+  _observe() {
+    if (typeof IntersectionObserver === 'undefined') return;
+    if (!this._io) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { this._reveal(en.target); this._io.unobserve(en.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+    }
+    document.querySelectorAll('[data-reveal=""],[data-bar=""]').forEach(el => {
+      const key = el.hasAttribute('data-bar') ? 'data-bar' : 'data-reveal';
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95) { this._reveal(el); return; }
+      el.setAttribute(key, 'pre');
+      this._io.observe(el);
+    });
+  }
+
+  _sweep = () => {
+    document.querySelectorAll('[data-reveal="pre"],[data-bar="pre"]').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95) this._reveal(el);
+    });
+  };
+
+  componentDidUpdate() { this._observe(); }
+
+  componentDidMount() {
+    requestAnimationFrame(() => this._observe());
+    window.addEventListener('scroll', this._sweep, { passive: true });
+    this._onScroll = () => this.setState({ scrolled: window.scrollY > 40 });
+    this._onResize = () => this.setState({ isMobile: window.innerWidth < 900 });
+    window.addEventListener('scroll', this._onScroll);
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('scroll', this._sweep);
+    window.removeEventListener('resize', this._onResize);
+  }
+
+  toggleMobileMenu = () => this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+
+  selectLevel = (e) => {
+    const code = e.currentTarget.getAttribute('data-level');
+    this.setState({ selectedLevel: code });
+  };
+
+  toggleFaq = (e) => {
+    const idx = e.currentTarget.getAttribute('data-idx');
+    this.setState(s => ({ faqOpen: { ...s.faqOpen, [idx]: !s.faqOpen[idx] } }));
+  };
+
+  handleSubmit = (e) => { e.preventDefault(); };
+
+  renderVals() {
+    const { scrolled, mobileMenuOpen, isMobile, selectedLevel, faqOpen } = this.state;
+
+    const levelPaths = {
+      A1: 'A1 → A2', A2: 'A2 → B1', B1: 'B1 → B2', B2: 'B2 → C1', C1: 'C1 → Fluent'
+    };
+
+    const faqData = [
+      ['Как проходит первый урок?', 'Первое занятие посвящено знакомству, определению уровня и постановке целей вместе с преподавателем.'],
+      ['Как определить свой уровень?', 'Мы проведём короткое тестирование и разговорное интервью, чтобы точно определить ваш текущий уровень.'],
+      ['Можно ли поменять преподавателя?', 'Да, вы можете сменить преподавателя в любой момент — мы подберём нового специалиста под ваши цели.'],
+      ['Сколько длится занятие?', 'Стандартное занятие длится 50 минут, есть также укороченный и продлённый формат.'],
+      ['Можно ли заниматься с телефона?', 'Да, платформа AVERA полностью адаптирована для занятий с мобильного устройства.'],
+      ['Как проходит оплата?', 'Оплата производится онлайн — картой или через привычный вам способ, помесячно или пакетом.'],
+      ['Можно ли отменить занятие?', 'Да, отмена возможна не позднее чем за 12 часов до начала занятия без потери урока.'],
+      ['Есть ли групповые занятия?', 'Основной формат — индивидуальные занятия, но по запросу доступны небольшие группы.']
+    ];
+
+    return {
+      headerBg: scrolled ? 'rgba(245,243,238,0.85)' : 'transparent',
+      headerBlur: scrolled ? 'blur(12px)' : 'none',
+      headerBorder: scrolled ? '1px solid rgba(23,23,23,0.08)' : '1px solid transparent',
+      headerText: scrolled ? '#171717' : '#ffffff',
+      headerSubText: scrolled ? 'rgba(23,23,23,0.5)' : 'rgba(255,255,255,0.7)',
+      isMobile,
+      mobileMenuOpen,
+      toggleMobileMenu: this.toggleMobileMenu,
+      accent: '#3157D5',
+
+      stats: [
+        { value: '12,000+', label: 'students' },
+        { value: '150+', label: 'teachers' },
+        { value: '4.9/5', label: 'average rating' },
+        { value: '92%', label: 'recommend AVERA' }
+      ],
+
+      courses: [
+        { name: 'General English', desc: 'Английский для жизни, общения и путешествий.', levels: 'A1 — C1', price: 'от 1 190 ₽ / урок', bg: '#F5F3EE', fg: '#171717', accent: '#3157D5' },
+        { name: 'Business English', desc: 'Переговоры, встречи, презентации и рабочая переписка.', levels: 'B1 — C1', price: 'от 1 490 ₽ / урок', bg: '#172554', fg: '#fff', accent: '#9DB4FF' },
+        { name: 'Speaking', desc: 'Максимум разговорной практики.', levels: 'A2 — C1', price: 'от 790 ₽ / занятие', bg: '#3157D5', fg: '#fff', accent: '#fff' },
+        { name: 'Exam Preparation', desc: 'Подготовка к международным экзаменам.', levels: 'B1 — C1', price: 'от 1 390 ₽ / урок', bg: '#F5F3EE', fg: '#171717', accent: '#3157D5' }
+      ],
+
+      levels: ['A1','A2','B1','B2','C1'].map(code => ({
+        code,
+        label: { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper-Intermediate', C1: 'Advanced' }[code],
+        selected: selectedLevel === code ? 'rgba(255,255,255,0.25)' : 'transparent'
+      })),
+      selectedLevel,
+      recommendedPath: selectedLevel ? levelPaths[selectedLevel] : '',
+      selectLevel: this.selectLevel,
+
+      methodSteps: [
+        { num: '01 / SPEAK', title: 'Speak', desc: 'Говорите с первого занятия.' },
+        { num: '02 / PRACTICE', title: 'Practice', desc: 'Используйте язык в реальных ситуациях.' },
+        { num: '03 / PROGRESS', title: 'Progress', desc: 'Видьте конкретный результат.' }
+      ],
+
+      teachers: [
+        { name: 'Olivia Bennett', role: 'Senior English Teacher', creds: 'CELTA · 8 years · Business / Speaking', pattern1: '#2A3F82', pattern2: '#233369' },
+        { name: 'Daniel Moore', role: 'English Coach', creds: 'TEFL · 6 years · Conversation / Travel', pattern1: '#3157D5', pattern2: '#2846B8' },
+        { name: 'Emma Wilson', role: 'Academic Tutor', creds: 'CELTA · 10 years · General / Exams', pattern1: '#172554', pattern2: '#111c40' },
+        { name: 'James Carter', role: 'Business English Coach', creds: 'TESOL · 9 years · Business / Career', pattern1: '#2A3F82', pattern2: '#3157D5' }
+      ],
+
+      results: [
+        { from: 'A2', to: 'B1', duration: '4 months', barW: '48%' },
+        { from: 'B1', to: 'B2', duration: '5 months', barW: '62%' },
+        { from: 'B2', to: 'C1', duration: '8 months', barW: '92%' }
+      ],
+
+      skills: [
+        { name: 'Speaking', value: 84, valueW: '84%' },
+        { name: 'Vocabulary', value: 81, valueW: '81%' },
+        { name: 'Grammar', value: 76, valueW: '76%' },
+        { name: 'Listening', value: 72, valueW: '72%' }
+      ],
+
+      platformItems: [
+        { name: 'Live Lessons', desc: 'Занятия с преподавателем.', bg: '#3157D5', fg: '#fff' },
+        { name: 'Homework', desc: 'Персональные задания.', bg: '#F5F3EE', fg: '#171717' },
+        { name: 'Vocabulary', desc: 'Словарь и интервальное повторение.', bg: '#F5F3EE', fg: '#171717' },
+        { name: 'Progress', desc: 'История обучения.', bg: '#172554', fg: '#fff' },
+        { name: 'Chat', desc: 'Связь с преподавателем.', bg: '#F5F3EE', fg: '#171717' },
+        { name: 'Materials', desc: 'Все материалы в одном месте.', bg: '#F5F3EE', fg: '#171717' }
+      ],
+
+      plans: [
+        { name: 'Essential', frequency: '4 lessons / month', price: '4 760 ₽', desc: 'Для спокойного регулярного обучения.', bg: 'transparent', fg: '#fff', border: '1px solid rgba(255,255,255,0.25)', btnBg: 'transparent', btnFg: '#fff', popular: false },
+        { name: 'Signature', frequency: '8 lessons / month', price: '8 960 ₽', desc: 'Оптимальный формат для прогресса.', bg: '#fff', fg: '#171717', border: 'none', btnBg: '#3157D5', btnFg: '#fff', popular: true },
+        { name: 'Intensive', frequency: '12 lessons / month', price: '12 840 ₽', desc: 'Для быстрого результата.', bg: 'transparent', fg: '#fff', border: '1px solid rgba(255,255,255,0.25)', btnBg: 'transparent', btnFg: '#fff', popular: false }
+      ],
+
+      reviews: [
+        { stars: '★★★★★', text: 'Через несколько месяцев я впервые почувствовала, что могу свободно поддерживать разговор.', name: 'Anna, 29', meta: 'B1 → B2 · 5 months' },
+        { stars: '★★★★★', text: 'Преподаватель подобран точно под мои цели — переговоры на английском теперь легче.', name: 'Mikhail, 34', meta: 'B2 → C1 · 6 months' },
+        { stars: '★★★★★', text: 'Занятия удобно вписываются в рабочий график, а прогресс виден каждую неделю.', name: 'Elena, 27', meta: 'A2 → B1 · 4 months' },
+        { stars: '★★★★★', text: 'Готовился к переезду — уверенности в разговорном английском стало намного больше.', name: 'Igor, 31', meta: 'B1 → B2 · 5 months' },
+        { stars: '★★★★★', text: 'Понравился формат: минимум теории, максимум живой практики.', name: 'Sofia, 24', meta: 'A2 → B1 · 3 months' }
+      ],
+
+      journalCats: ['SPEAKING','VOCABULARY','CAREER','TRAVEL','GRAMMAR'],
+      articles: [
+        { cat: 'SPEAKING', title: 'How to sound more natural in English' },
+        { cat: 'CAREER', title: '50 phrases for your next business meeting' },
+        { cat: 'SPEAKING', title: 'How to stop translating in your head' },
+        { cat: 'TRAVEL', title: 'English for travelling: what you actually need' }
+      ],
+
+      faqs: faqData.map((f, i) => ({ q: f[0], a: f[1], open: !!faqOpen[i], icon: faqOpen[i] ? '−' : '+' })),
+      toggleFaq: this.toggleFaq,
+      handleSubmit: this.handleSubmit
+    };
+  }
+}
+</script>
+</body>
+</html>
